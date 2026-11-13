@@ -289,51 +289,29 @@
                 {% endfor %}
             {% endif %}
 
-            <form method="POST" action="">
+            <form method="POST" action="{% url 'cadastro' %}">
                 {% csrf_token %}
 
                 <div class="mb-3">
-                    <label for="nome" class="form-label">Nome completo</label>
-                    <input type="text" class="form-control" id="nome" name="nome"
-                           placeholder="Seu nome completo" required>
+                    <label for="{{form.nome.id_for_label}}" class="form-label">{{form.nome.label}}</label>
+                    {{form.nome}}
                 </div>
 
                 <div class="mb-3">
-                    <label for="username" class="form-label">Usuário</label>
-                    <input type="text" class="form-control" id="username" name="username"
-                           placeholder="Escolha um nome de usuário" required>
+                    <label for="{{form.email.id_for_label}}" class="form-label">{{form.email.label}}</label>
+                    {{form.email}}
                 </div>
 
                 <div class="mb-3">
-                    <label for="email" class="form-label">E-mail</label>
-                    <input type="email" class="form-control" id="email" name="email"
-                           placeholder="seu@email.com" required>
+                    <label for="{{form.senha.id_for_label}}" class="form-label">{{form.senha.label}}</label>
+                    {{form.senha}}
                 </div>
 
                 <div class="mb-3">
-                    <label for="password" class="form-label">Senha</label>
-                    <div class="input-group">
-                        <input type="password" class="form-control" id="password" name="password"
-                               placeholder="Crie uma senha" required
-                               style="border-radius: 0.6rem 0 0 0.6rem; border-right: none;">
-                        <button class="btn-show-pass" type="button" id="btnVerSenha">
-                            <i class="bi bi-eye" id="iconeOlho"></i>
-                        </button>
-                    </div>
+                    <label for="{{form.confirmar_senha.id_for_label}}" class="form-label">{{form.confirmar_senha.label}}</label>
+                    {{form.confirmar_senha}}
                 </div>
-
-                <div class="mb-3">
-                    <label for="password2" class="form-label">Confirmar senha</label>
-                    <div class="input-group">
-                        <input type="password" class="form-control" id="password2" name="password2"
-                               placeholder="Repita a senha" required
-                               style="border-radius: 0.6rem 0 0 0.6rem; border-right: none;">
-                        <button class="btn-show-pass" type="button" id="btnVerSenha2">
-                            <i class="bi bi-eye" id="iconeOlho2"></i>
-                        </button>
-                    </div>
-                </div>
-
+                
                 <div class="form-check mb-3">
                     <input class="form-check-input" type="checkbox" id="termos" name="termos" required>
                     <label class="form-check-label" for="termos">
@@ -341,10 +319,13 @@
                     </label>
                 </div>
 
-                <button type="submit" class="btn-submit">
-                    <i class="bi bi-person-plus"></i> Criar conta
-                </button>
-            </form>
+                    <div class="d-grid">
+                      <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i>
+                        Criar conta
+                      </button>
+                    </div>
+                  </form>
 
             <p class="bottom-text">
                 Já tem uma conta? <a href="{% url 'login' %}">Fazer login</a>
