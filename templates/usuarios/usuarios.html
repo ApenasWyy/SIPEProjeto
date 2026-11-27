@@ -268,7 +268,10 @@
         <div class="shape s5"></div>
         <div class="shape s6"></div>
 
-        <img src="{% static 'img/sipelogo.png' %}" alt="logosipe" width="300" height="300" />
+        <div class="brand">
+            <div class="brand-name">SIPE</div>
+            <div class="brand-sub">Sistema de Planejamento de Estudos</div>
+        </div>
 
         <h2>Seja bem-vindo<br>ao <span>SIPE</span>.</h2>
         <p>
@@ -316,16 +319,11 @@
 
             <form method="POST" action="">
                 {% csrf_token %}
+
                 <div class="mb-3">
-                    <label for="password" class="form-label">Nome Completo</label>
-                    <div class="input-group">
-                        <input type="password" class="form-control" id="password" name="password"
-                               placeholder="Digite sua senha" required
-                               style="border-radius: 0.6rem 0 0 0.6rem; border-right: none;">
-                        <button class="btn-show-pass" type="button" id="btnVerSenha">
-                            <i class="bi bi-eye" id="iconeOlho"></i>
-                        </button>
-                    </div>
+                    <label for="username" class="form-label">Usuário</label>
+                    <input type="text" class="form-control" id="username" name="username"
+                           placeholder="Digite seu usuário" required autofocus>
                 </div>
 
                 <div class="mb-3">
