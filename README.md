@@ -42,6 +42,9 @@ ctrl + shift + p
 # Instalação e execução:
   
   **ativar no terminal do vscode os codigos**
+* >python -m venv venv
+* >pip install -r requirements.txt
+* >python manage.py migrate
 * venv/Scripts\activate 
 * python manage.py runserver
 * pesquisar no navegador (localhost:8000)
