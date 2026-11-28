@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 {% load static %}
 <html lang="pt-br">
@@ -15,24 +16,40 @@
             --yellow-hover: #e6b635;
             --bg: #0a0a0a;
             --card-bg: #111111;
-            --border: #222;
-            --text-muted: #888;
+            --border: #222222;
+            --text-muted: #888888;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
 
         body {
             background: var(--bg);
-            color: #fff;
+            color: #ffffff;
             font-family: 'Segoe UI', system-ui, sans-serif;
             min-height: 100vh;
+            height: 100vh;
             display: flex;
         }
 
-        /* ===== PAINEL ESQUERDO ===== */
+        /* PAINEL ESQUERDO */
+
         .info-panel {
             flex: 1;
-            background: linear-gradient(160deg, #0d0d0d 0%, #111 100%);
+            height: 100vh;
+            min-height: 0;
+            background: linear-gradient(160deg, #0d0d0d 0%, #111111 100%);
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
@@ -42,7 +59,9 @@
             overflow: hidden;
         }
 
-        .brand { margin-bottom: 2.5rem; }
+        .brand {
+            margin-bottom: 2.5rem;
+        }
 
         .brand-name {
             font-size: 1.5rem;
@@ -64,7 +83,9 @@
             margin-bottom: 1rem;
         }
 
-        .info-panel h2 span { color: var(--yellow); }
+        .info-panel h2 span {
+            color: var(--yellow);
+        }
 
         .info-panel > p {
             color: var(--text-muted);
@@ -86,7 +107,7 @@
             gap: 0.75rem;
             margin-bottom: 1.1rem;
             font-size: 0.9rem;
-            color: #ccc;
+            color: #cccccc;
         }
 
         .info-list li i {
@@ -100,45 +121,106 @@
             bottom: 1.5rem;
             left: 3.5rem;
             font-size: 0.75rem;
-            color: #555;
+            color: #555555;
         }
+
+        /* DECORAÇÕES */
 
         .shape {
             position: absolute;
             opacity: 0.45;
             pointer-events: none;
         }
-        .s1 { width: 14px; height: 14px; background: #2dd4bf; border-radius: 50%; top: 12%; right: 18%; }
-        .s2 { width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 16px solid #14b8a6; top: 18%; right: 10%; }
-        .s3 { width: 22px; height: 22px; border: 2px solid #a78bfa; transform: rotate(45deg); bottom: 28%; right: 16%; }
-        .s4 { width: 32px; height: 3px; background: #c084fc; transform: rotate(-30deg); bottom: 22%; right: 8%; }
-        .s5 { width: 16px; height: 16px; background: #f43f5e; border-radius: 50%; top: 10%; right: 6%; opacity: 0.35; }
-        .s6 { width: 14px; height: 14px; background: var(--yellow); transform: rotate(45deg); top: 28%; right: 4%; }
 
-        /* ===== FORMULÁRIO (direita) ===== */
+        .s1 {
+            width: 14px;
+            height: 14px;
+            background: #2dd4bf;
+            border-radius: 50%;
+            top: 12%;
+            right: 18%;
+        }
+
+        .s2 {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 16px solid #14b8a6;
+            top: 18%;
+            right: 10%;
+        }
+
+        .s3 {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #a78bfa;
+            transform: rotate(45deg);
+            bottom: 28%;
+            right: 16%;
+        }
+
+        .s4 {
+            width: 32px;
+            height: 3px;
+            background: #c084fc;
+            transform: rotate(-30deg);
+            bottom: 22%;
+            right: 8%;
+        }
+
+        .s5 {
+            width: 16px;
+            height: 16px;
+            background: #f43f5e;
+            border-radius: 50%;
+            top: 10%;
+            right: 6%;
+            opacity: 0.35;
+        }
+
+        .s6 {
+            width: 14px;
+            height: 14px;
+            background: var(--yellow);
+            transform: rotate(45deg);
+            top: 28%;
+            right: 4%;
+        }
+
+        /* FORMULÁRIO */
+
         .form-area {
             flex: 1;
+            height: 100vh;
+            min-height: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 2rem;
             background: var(--bg);
-            overflow-y: auto;
+            overflow: hidden;
         }
 
         .register-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 1.25rem;
-            padding: 2.25rem 2.25rem;
+            padding: 2.25rem;
             width: 100%;
             max-width: 420px;
             animation: fadeUp 0.5s ease-out;
         }
 
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .register-card h1 {
@@ -147,7 +229,9 @@
             margin-bottom: 0.3rem;
         }
 
-        .register-card h1 span { color: var(--yellow); }
+        .register-card h1 span {
+            color: var(--yellow);
+        }
 
         .register-card .subtitle {
             color: var(--text-muted);
@@ -155,17 +239,19 @@
             margin-bottom: 1.5rem;
         }
 
+        /* CAMPOS */
+
         .form-label {
             font-size: 0.85rem;
             font-weight: 500;
-            color: #ccc;
+            color: #cccccc;
             margin-bottom: 0.35rem;
         }
 
         .form-control {
             background: #1a1a1a;
             border: 1px solid #2a2a2a;
-            color: #fff;
+            color: #ffffff;
             border-radius: 0.6rem;
             padding: 0.65rem 1rem;
             font-size: 0.95rem;
@@ -174,27 +260,50 @@
         .form-control:focus {
             background: #1a1a1a;
             border-color: var(--yellow);
-            color: #fff;
+            color: #ffffff;
             box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
         }
 
-        .form-control::placeholder { color: #555; }
+        .form-control::placeholder {
+            color: #555555;
+        }
+
+        .input-group-text {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            color: var(--yellow);
+            border-radius: 0.6rem 0 0 0.6rem;
+        }
+
+        .input-group .form-control {
+            border-radius: 0 0.6rem 0.6rem 0;
+        }
+
+        .input-group .form-control:focus {
+            box-shadow: none;
+        }
+
+        /* MOSTRAR SENHA */
 
         .btn-show-pass {
             background: #1a1a1a;
             border: 1px solid #2a2a2a;
             border-left: none;
-            color: #888;
+            color: #888888;
             border-radius: 0 0.6rem 0.6rem 0;
             padding: 0 0.9rem;
             cursor: pointer;
         }
 
-        .btn-show-pass:hover { color: var(--yellow); }
+        .btn-show-pass:hover {
+            color: var(--yellow);
+        }
+
+        /* TERMOS */
 
         .form-check-label {
             font-size: 0.8rem;
-            color: #aaa;
+            color: #aaaaaa;
         }
 
         .form-check-label a {
@@ -202,11 +311,13 @@
             text-decoration: none;
         }
 
-        .form-check-label a:hover { text-decoration: underline; }
+        .form-check-label a:hover {
+            text-decoration: underline;
+        }
 
         .form-check-input {
             background-color: #1a1a1a;
-            border-color: #333;
+            border-color: #333333;
         }
 
         .form-check-input:checked {
@@ -214,24 +325,24 @@
             border-color: var(--yellow);
         }
 
+        /* BOTÃO CADASTRAR */
+
         .btn-submit {
             background: var(--yellow);
             border: none;
-            color: #000;
+            color: #000000;
             font-weight: 700;
-            font-size: 0.95rem;
             padding: 0.75rem;
             border-radius: 0.6rem;
             width: 100%;
-            transition: all 0.2s ease;
-            margin-top: 0.35rem;
+            cursor: pointer;
         }
 
         .btn-submit:hover {
             background: var(--yellow-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(245, 197, 66, 0.25);
         }
+
+        /* LINK INFERIOR */
 
         .bottom-text {
             text-align: center;
@@ -246,26 +357,318 @@
             font-weight: 600;
         }
 
-        .bottom-text a:hover { text-decoration: underline; }
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
 
-        .mb-3 { margin-bottom: 0.9rem !important; }
+        .mb-3 {
+            margin-bottom: 0.9rem !important;
+        }
+
+        .field-error {
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        .alert {
+            font-size: 0.85rem;
+        }
+
+        /* CIRCUITOS DECORATIVOS */
+
+        .circuitos {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .info-panel > *:not(.circuitos) {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ================================= */
+        /* MODO CLARO */
+        /* ================================= */
+
+        body.light-mode {
+            --yellow: #287fbd;
+            --yellow-hover: #1d6da8;
+            --bg: #eef5fc;
+            --card-bg: #ffffff;
+            --border: #cbddec;
+            --text-muted: #647b91;
+
+            background: var(--bg);
+            color: #193b5c;
+            color-scheme: light;
+        }
+
+        /* PAINEL ESQUERDO */
+
+        body.light-mode .info-panel {
+            background: linear-gradient(160deg, #e4f1fc 0%, #f4f9ff 100%);
+            border-right-color: #cbddec;
+        }
+
+        body.light-mode .brand-name,
+        body.light-mode .info-panel h2 span {
+            color: #287fbd;
+        }
+
+        body.light-mode .brand-sub,
+        body.light-mode .info-panel > p {
+            color: #647b91;
+        }
+
+        body.light-mode .info-list li {
+            color: #365570;
+        }
+
+        body.light-mode .info-list li i {
+            color: #287fbd;
+        }
+
+        body.light-mode .info-footer {
+            color: #8196aa;
+        }
+
+        /* DECORAÇÕES */
+
+        body.light-mode .s6 {
+            background: #287fbd;
+        }
+
+        /* FORMULÁRIO */
+
+        body.light-mode .form-area {
+            background: #eef5fc;
+        }
+
+        body.light-mode .register-card {
+            background: #ffffff;
+            border-color: #cbddec;
+            box-shadow: 0 10px 35px rgba(35, 91, 135, 0.08);
+        }
+
+        body.light-mode .register-card h1 {
+            color: #193b5c;
+        }
+
+        body.light-mode .register-card h1 span {
+            color: #287fbd;
+        }
+
+        body.light-mode .register-card .subtitle {
+            color: #647b91;
+        }
+
+        /* RÓTULOS */
+
+        body.light-mode .form-label {
+            color: #365570;
+        }
+
+        /* CAMPOS */
+
+        body.light-mode .form-control,
+        body.light-mode .input-group .form-control {
+            background: #f5f9ff;
+            border-color: #cbddec;
+            color: #193b5c;
+        }
+
+        body.light-mode .form-control:focus {
+            background: #ffffff;
+            border-color: #287fbd;
+            color: #193b5c;
+            box-shadow: 0 0 0 3px rgba(40, 127, 189, 0.15);
+        }
+
+        body.light-mode .form-control::placeholder {
+            color: #91a5b8;
+        }
+
+        /* ÍCONES DOS CAMPOS */
+
+        body.light-mode .input-group-text {
+            background: #e8f2fb;
+            border-color: #cbddec;
+            color: #287fbd;
+        }
+
+        /* MOSTRAR SENHA */
+
+        body.light-mode .btn-show-pass {
+            background: #f5f9ff;
+            border-color: #cbddec;
+            color: #647b91;
+        }
+
+        body.light-mode .btn-show-pass:hover {
+            color: #287fbd;
+        }
+
+        /* TERMOS */
+
+        body.light-mode .form-check-label {
+            color: #647b91;
+        }
+
+        body.light-mode .form-check-label a {
+            color: #287fbd;
+        }
+
+        body.light-mode .form-check-input {
+            background-color: #ffffff;
+            border-color: #a9c3d9;
+        }
+
+        body.light-mode .form-check-input:checked {
+            background-color: #287fbd;
+            border-color: #287fbd;
+        }
+
+        /* BOTÃO CADASTRAR */
+
+        body.light-mode .btn-submit {
+            background: #287fbd;
+            color: #ffffff;
+        }
+
+        body.light-mode .btn-submit:hover {
+            background: #1d6da8;
+        }
+
+        /* LINK PARA LOGIN */
+
+        body.light-mode .bottom-text {
+            color: #647b91;
+        }
+
+        body.light-mode .bottom-text a {
+            color: #287fbd;
+        }
+
+        /* CIRCUITOS */
+
+        body.light-mode .circuitos g {
+            stroke: #287fbd;
+        }
+
+        body.light-mode .circuitos g[fill="#f5c542"] {
+            fill: #287fbd;
+        }
+
+        body.light-mode .circuitos circle {
+            fill: #287fbd;
+        }
+
+        /* ALERTAS */
+
+        body.light-mode .alert {
+            color: #193b5c;
+        }
+
+        /* RESPONSIVIDADE */
 
         @media (max-width: 900px) {
-            body { flex-direction: column; }
+            html, body {
+                height: auto;
+                min-height: 100%;
+                overflow: auto;
+            }
+
+            body {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+            }
+
             .info-panel {
+                height: auto;
+                min-height: 400px;
                 border-right: none;
                 border-bottom: 1px solid var(--border);
                 padding: 2rem 1.75rem;
             }
-            .info-footer { position: static; margin-top: 2rem; }
-            .form-area { padding: 2rem 1rem; }
+
+            .info-footer {
+                position: static;
+                margin-top: 2rem;
+            }
+
+            .form-area {
+                height: auto;
+                min-height: 600px;
+                padding: 2rem 1rem;
+                overflow: visible;
+            }
+
+            .register-card {
+                margin: auto;
+            }
         }
+
+        @media (max-width: 480px) {
+            .info-panel {
+                padding: 2rem 1.25rem;
+            }
+
+            .info-panel h2 {
+                font-size: 1.6rem;
+            }
+
+            .register-card {
+                padding: 1.5rem;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
-    <!-- ===== ESQUERDA: Boas-vindas ===== -->
+    <!-- PAINEL ESQUERDO -->
+
     <div class="info-panel">
+
+        <!-- CIRCUITOS DECORATIVOS -->
+
+        <svg class="circuitos" viewBox="0 0 500 500"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <g fill="none" stroke="#f5c542"
+               stroke-width="2" stroke-linecap="round">
+
+                <path d="M20 60 H100 V120 H160"/>
+                <path d="M480 100 H390 V160 H330"/>
+                <path d="M10 300 H90 V250 H150"/>
+                <path d="M490 350 H400 V300 H340"/>
+                <path d="M100 480 V420 H180 V380"/>
+                <path d="M400 10 V80 H340 V120"/>
+
+            </g>
+
+            <g fill="#f5c542">
+                <circle cx="20" cy="60" r="5"/>
+                <circle cx="160" cy="120" r="5"/>
+                <circle cx="480" cy="100" r="5"/>
+                <circle cx="330" cy="160" r="5"/>
+                <circle cx="10" cy="300" r="5"/>
+                <circle cx="150" cy="250" r="5"/>
+                <circle cx="490" cy="350" r="5"/>
+                <circle cx="340" cy="300" r="5"/>
+            </g>
+
+        </svg>
+
         <div class="shape s1"></div>
         <div class="shape s2"></div>
         <div class="shape s3"></div>
@@ -273,102 +676,336 @@
         <div class="shape s5"></div>
         <div class="shape s6"></div>
 
+        <div class="brand">
+            <div class="brand-name">SIPE.</div>
+            <div class="brand-sub">Sistema de Gerenciamento de Tarefas</div>
+        </div>
 
-    <!-- ===== DIREITA: Formulário ===== -->
+        <h2>
+            Organize suas tarefas.<br>
+            <span>Conquiste seus objetivos.</span>
+        </h2>
+
+        <p>
+            Crie sua conta e comece a organizar suas atividades
+            de maneira simples e eficiente.
+        </p>
+
+        <ul class="info-list">
+
+            <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Organize suas tarefas em um só lugar.
+            </li>
+
+            <li>
+                <i class="bi bi-calendar-check-fill"></i>
+                Acompanhe seus prazos e compromissos.
+            </li>
+
+            <li>
+                <i class="bi bi-graph-up-arrow"></i>
+                Gerencie suas atividades com facilidade.
+            </li>
+
+        </ul>
+
+        <div class="info-footer">
+            Sistema de Gerenciamento de Tarefas - Projeto Didático
+        </div>
+
+    </div>
+
+    <!-- FORMULÁRIO À DIREITA -->
+
     <div class="form-area">
+
         <div class="register-card">
+
             <h1>Criar Conta<span>.</span></h1>
-            <p class="subtitle">Preencha os dados para se cadastrar</p>
+
+            <p class="subtitle">
+                Preencha os dados para se cadastrar
+            </p>
+
+            <!-- MENSAGENS DO DJANGO -->
 
             {% if messages %}
                 {% for message in messages %}
+
                     <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+
                         {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+
                     </div>
+
                 {% endfor %}
             {% endif %}
 
-            <form method="POST" action="">
+            <!-- FORMULÁRIO DE CADASTRO -->
+
+            <form method="POST" action="{% url 'cadastro' %}">
+
                 {% csrf_token %}
 
-                <div class="mb-3">
-                    <label for="nome" class="form-label">Nome completo</label>
-                    <input type="text" class="form-control" id="nome" name="nome"
-                           placeholder="Seu nome completo" required>
-                </div>
+                <!-- NOME -->
 
                 <div class="mb-3">
-                    <label for="username" class="form-label">Usuário</label>
-                    <input type="text" class="form-control" id="username" name="username"
-                           placeholder="Escolha um nome de usuário" required>
-                </div>
 
-                <div class="mb-3">
-                    <label for="email" class="form-label">E-mail</label>
-                    <input type="email" class="form-control" id="email" name="email"
-                           placeholder="seu@email.com" required>
-                </div>
+                    <label for="nome" class="form-label fw-semibold">
+                        Nome
+                    </label>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Senha</label>
                     <div class="input-group">
-                        <input type="password" class="form-control" id="password" name="password"
-                               placeholder="Crie uma senha" required
-                               style="border-radius: 0.6rem 0 0 0.6rem; border-right: none;">
-                        <button class="btn-show-pass" type="button" id="btnVerSenha">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-person-fill"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="nome"
+                            name="nome"
+                            value="{{ form.nome.value|default:'' }}"
+                            placeholder="Digite seu nome"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+                    {% for erro in form.nome.errors %}
+                        <div class="field-error">{{ erro }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- E-MAIL -->
+
+                <div class="mb-3">
+
+                    <label for="email" class="form-label fw-semibold">
+                        E-mail
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-envelope-fill"></i>
+                        </span>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            value="{{ form.email.value|default:'' }}"
+                            placeholder="Digite seu e-mail"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                    {% for erro in form.email.errors %}
+                        <div class="field-error">{{ erro }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- SENHA -->
+
+                <div class="mb-3">
+
+                    <label for="senha" class="form-label fw-semibold">
+                        Senha
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-lock-fill"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="senha"
+                            name="senha"
+                            placeholder="Digite sua senha"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            class="btn-show-pass"
+                            type="button"
+                            id="btnVerSenha"
+                            aria-label="Mostrar senha"
+                        >
                             <i class="bi bi-eye" id="iconeOlho"></i>
                         </button>
+
                     </div>
+
+                    {% for erro in form.senha.errors %}
+                        <div class="field-error">{{ erro }}</div>
+                    {% endfor %}
+
                 </div>
+
+                <!-- CONFIRMAR SENHA -->
 
                 <div class="mb-3">
-                    <label for="password2" class="form-label">Confirmar senha</label>
+
+                    <label for="confirmar_senha" class="form-label fw-semibold">
+                        Confirmar senha
+                    </label>
+
                     <div class="input-group">
-                        <input type="password" class="form-control" id="password2" name="password2"
-                               placeholder="Repita a senha" required
-                               style="border-radius: 0.6rem 0 0 0.6rem; border-right: none;">
-                        <button class="btn-show-pass" type="button" id="btnVerSenha2">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="confirmar_senha"
+                            name="confirmar_senha"
+                            placeholder="Repita sua senha"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            class="btn-show-pass"
+                            type="button"
+                            id="btnVerSenha2"
+                            aria-label="Mostrar confirmação de senha"
+                        >
                             <i class="bi bi-eye" id="iconeOlho2"></i>
                         </button>
+
                     </div>
+
+                    {% for erro in form.confirmar_senha.errors %}
+                        <div class="field-error">{{ erro }}</div>
+                    {% endfor %}
+
                 </div>
+
+                <!-- ERROS GERAIS -->
+
+                {% for erro in form.non_field_errors %}
+                    <div class="field-error mb-3">
+                        {{ erro }}
+                    </div>
+                {% endfor %}
+
+                <!-- TERMOS DE USO -->
 
                 <div class="form-check mb-3">
-                    <input class="form-check-input" type="checkbox" id="termos" name="termos" required>
+
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="termos"
+                        name="termos"
+                        required
+                    >
+
                     <label class="form-check-label" for="termos">
-                        Eu concordo com os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a>
+                        Eu concordo com os
+                        <a href="#">Termos de Uso</a>
+                        e a
+                        <a href="#">Política de Privacidade</a>
                     </label>
+
                 </div>
 
-                <button type="submit" class="btn-submit">
-                    <i class="bi bi-person-plus"></i> Criar conta
-                </button>
+                <!-- BOTÃO CADASTRAR -->
+
+                <div class="d-grid">
+
+                    <button type="submit" class="btn-submit">
+                        <i class="bi bi-person-plus"></i>
+                        Criar conta
+                    </button>
+
+                </div>
+
             </form>
 
+            <!-- LINK PARA LOGIN -->
+
             <p class="bottom-text">
-                Já tem uma conta? <a href="{% url 'login' %}">Fazer login</a>
+                Já tem uma conta?
+                <a href="{% url 'login' %}">Fazer login</a>
             </p>
+
         </div>
+
     </div>
 
+    <!-- BOOTSTRAP -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
+
+        // APLICAR TEMA SALVO PELO USUÁRIO
+
+        const temaSalvo = localStorage.getItem('sipe-tema') || 'dark';
+
+        document.body.classList.toggle(
+            'light-mode',
+            temaSalvo === 'light'
+        );
+
+        // MOSTRAR E OCULTAR SENHA
+
         function toggleSenha(btnId, inputId, iconeId) {
-            document.getElementById(btnId).addEventListener('click', function () {
-                const input = document.getElementById(inputId);
-                const icone = document.getElementById(iconeId);
+
+            const botao = document.getElementById(btnId);
+            const input = document.getElementById(inputId);
+            const icone = document.getElementById(iconeId);
+
+            botao.addEventListener('click', function () {
+
                 if (input.type === 'password') {
+
                     input.type = 'text';
+
                     icone.classList.replace('bi-eye', 'bi-eye-slash');
+
+                    botao.setAttribute('aria-label', 'Ocultar senha');
+
                 } else {
+
                     input.type = 'password';
+
                     icone.classList.replace('bi-eye-slash', 'bi-eye');
+
+                    botao.setAttribute('aria-label', 'Mostrar senha');
+
                 }
+
             });
+
         }
-        toggleSenha('btnVerSenha', 'password', 'iconeOlho');
-        toggleSenha('btnVerSenha2', 'password2', 'iconeOlho2');
+
+        toggleSenha('btnVerSenha', 'senha', 'iconeOlho');
+
+        toggleSenha('btnVerSenha2', 'confirmar_senha', 'iconeOlho2');
+
     </script>
+
 </body>
 </html>

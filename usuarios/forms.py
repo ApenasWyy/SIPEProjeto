@@ -2,7 +2,7 @@ from django import forms
 
 class CadastroForms(forms.Form):
     nome = forms.CharField(label='Nome')
-    email = forms.CharField(label='E-mail')
+    email = forms.EmailField(label='E-mail')
     senha = forms.CharField(label='Senha', widget=forms.PasswordInput)
     confirmar_senha = forms.CharField(label='Confirmar senha', widget=forms.PasswordInput)
 
