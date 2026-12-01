@@ -12,12 +12,20 @@
 
     <style>
         :root {
-            --yellow: #f5c542;
-            --yellow-hover: #e6b635;
+            /* MODO ESCURO */
+            --accent: #f5c542;
+            --accent-hover: #e6b635;
+            --accent-shadow: rgba(245, 197, 66, 0.18);
+
             --bg: #0a0a0a;
-            --card-bg: #111111;
-            --border: #222;
-            --text-muted: #888;
+            --panel: #101010;
+            --card-bg: #141414;
+            --border: #292929;
+
+            --text: #ffffff;
+            --text-muted: #888888;
+            --input-bg: #1b1b1b;
+            --input-border: #303030;
         }
 
         * {
@@ -28,226 +36,223 @@
 
         html, body {
             width: 100%;
-            height: 100%;
-            overflow: hidden;
+            min-height: 100%;
         }
 
         body {
             background: var(--bg);
-            color: #fff;
+            color: var(--text);
             font-family: 'Segoe UI', system-ui, sans-serif;
             min-height: 100vh;
-            height: 100vh;
-            display: flex;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ESTRUTURA PRINCIPAL */
+
+        .main-container {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
         }
 
         /* PAINEL ESQUERDO */
 
         .info-panel {
-            flex: 1;
-            background: linear-gradient(160deg, #0d0d0d 0%, #111 100%);
+            position: relative;
+            min-height: 100vh;
+            background: var(--panel);
             border-right: 1px solid var(--border);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 50px;
+            overflow: hidden;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            padding: 3rem 3.5rem;
-            position: relative;
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        .brand {
-            margin-bottom: 2.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* LOGO MODO ESCURO */
-.logo-escura {
-    width: 330px;  /* Ajuste a largura */
-    height: 370px; /* Ajuste a altura */
-    max-width: 80%;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-}
-
-/* LOGO MODO CLARO */
-.logo-clara {
-    width: 490px;  /* Ajuste a largura */
-    height: 450px; /* Ajuste a altura */
-    max-width: 80%;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-}
-
-        .brand-name {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--yellow);
-            letter-spacing: 1px;
+            align-items: center;
             text-align: center;
+
+            width: 100%;
+            max-width: 520px;
         }
 
-        .brand-sub {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 0.2rem;
-            text-align: center;
+        /* LOGO */
+
+        .logo-sipe {
+            width: 300px;
+            height: 300px;
+            max-width: 75%;
+            object-fit: contain;
+            display: block;
+
+            animation: logoFlutuando 4s ease-in-out infinite;
+
+            filter: drop-shadow(0 8px 20px rgba(245, 197, 66, 0.08));
         }
 
-        .info-panel h2 {
-            font-size: 2rem;
+        @keyframes logoFlutuando {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* BOAS-VINDAS */
+
+        .welcome-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
             font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
+            line-height: 1.2;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            color: var(--text);
         }
 
-        .info-panel h2 span {
-            color: var(--yellow);
+        .welcome-title span {
+            color: var(--accent);
         }
 
-        .info-panel > p {
+        .welcome-description {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.65;
-            margin-bottom: 2rem;
-            max-width: 380px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .info-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            position: relative;
-            z-index: 1;
-        }
-
-        .info-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 1.1rem;
-            font-size: 0.9rem;
-            color: #ccc;
-        }
-
-        .info-list li i {
-            color: var(--yellow);
-            font-size: 1.1rem;
-            margin-top: 2px;
-        }
-
-        .info-footer {
-            position: absolute;
-            bottom: 1.5rem;
-            left: 3.5rem;
-            font-size: 0.75rem;
-            color: #555;
-            z-index: 1;
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 400px;
         }
 
         /* CIRCUITOS DECORATIVOS */
 
         .circuitos {
             position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            top: 0;
-            left: 0;
-            opacity: 0.22;
+            opacity: 0.18;
             pointer-events: none;
-            z-index: 0;
+            color: var(--accent);
+        }
+
+        .circuitos path {
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+        }
+
+        .circuitos circle {
+            fill: currentColor;
         }
 
         .shape {
             position: absolute;
-            opacity: 0.45;
             pointer-events: none;
+            opacity: 0.35;
         }
 
         .s1 {
-            width: 14px;
-            height: 14px;
-            background: #2dd4bf;
+            width: 13px;
+            height: 13px;
+            background: var(--accent);
             border-radius: 50%;
-            top: 12%;
-            right: 18%;
+            top: 15%;
+            right: 15%;
         }
 
         .s2 {
             width: 0;
             height: 0;
-            border-left: 10px solid transparent;
-            border-right: 10px solid transparent;
-            border-bottom: 16px solid #14b8a6;
-            top: 18%;
-            right: 10%;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 16px solid var(--accent);
+            top: 25%;
+            right: 8%;
         }
 
         .s3 {
             width: 22px;
             height: 22px;
-            border: 2px solid #a78bfa;
+            border: 2px solid var(--accent);
             transform: rotate(45deg);
-            bottom: 28%;
-            right: 16%;
+            bottom: 22%;
+            right: 15%;
         }
 
         .s4 {
-            width: 32px;
+            width: 30px;
             height: 3px;
-            background: #c084fc;
+            background: var(--accent);
             transform: rotate(-30deg);
-            bottom: 22%;
+            bottom: 15%;
             right: 8%;
         }
 
         .s5 {
-            width: 16px;
-            height: 16px;
-            background: #f43f5e;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
             border-radius: 50%;
-            top: 10%;
-            right: 6%;
-            opacity: 0.35;
+            top: 12%;
+            left: 12%;
         }
 
         .s6 {
-            width: 14px;
-            height: 14px;
-            background: var(--yellow);
+            width: 13px;
+            height: 13px;
+            background: var(--accent);
             transform: rotate(45deg);
-            top: 28%;
-            right: 4%;
+            bottom: 30%;
+            left: 9%;
+        }
+
+        .info-footer {
+            position: absolute;
+            bottom: 22px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            opacity: 0.6;
         }
 
         /* ÁREA DO LOGIN */
 
         .form-area {
-            flex: 1;
+            min-height: 100vh;
+            background: var(--bg);
+
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
-            background: var(--bg);
-            height: 100vh;
-            overflow: hidden;
+
+            padding: 35px;
+            position: relative;
         }
 
         .login-card {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 1.25rem;
-            padding: 2.5rem 2.25rem;
-            width: 100%;
-            max-width: 420px;
-            animation: fadeUp 0.5s ease-out;
+            border-radius: 18px;
+
+            padding: 65px 38px 38px;
+
+            animation: fadeUp 0.6s ease-out;
+
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
         }
 
         @keyframes fadeUp {
@@ -262,32 +267,65 @@
             }
         }
 
+        /* ALTERNAR TEMA */
+
+        .theme-toggle {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 12px;
+            border-radius: 20px;
+
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--accent);
+
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .theme-toggle:hover {
+            opacity: 0.75;
+        }
+
+        /* TÍTULO LOGIN */
+
         .login-card h1 {
-            font-size: 1.7rem;
+            font-size: 1.9rem;
             font-weight: 800;
-            margin-bottom: 0.3rem;
+            color: var(--text);
+            margin-bottom: 8px;
         }
 
         .login-card h1 span {
-            color: var(--yellow);
+            color: var(--accent);
         }
 
         .subtitle {
             color: var(--text-muted);
             font-size: 0.9rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 30px;
         }
 
-        /* MENSAGEM DE ERRO */
+        /* MENSAGENS */
 
         .login-alert {
             padding: 12px 15px;
             border-radius: 8px;
             margin-bottom: 20px;
+
             font-size: 0.85rem;
+
             display: flex;
             align-items: center;
             gap: 10px;
+
             animation: fadeUp 0.3s ease;
         }
 
@@ -303,37 +341,35 @@
             color: #75dba6;
         }
 
-        .login-alert i {
-            font-size: 1.1rem;
-        }
-
         /* CAMPOS */
 
         .form-label {
             font-size: 0.85rem;
-            font-weight: 500;
-            color: #ccc;
-            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 9px;
         }
 
         .input-group-custom {
             display: flex;
             align-items: center;
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 0.6rem;
+
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 9px;
+
             overflow: hidden;
             transition: 0.2s ease;
         }
 
         .input-group-custom:focus-within {
-            border-color: var(--yellow);
-            box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-shadow);
         }
 
         .input-icon {
-            color: #777;
-            padding: 0 0 0 15px;
+            color: var(--text-muted);
+            padding-left: 15px;
             font-size: 1rem;
         }
 
@@ -342,78 +378,88 @@
             background: transparent;
             border: none;
             outline: none;
-            color: #fff;
-            padding: 0.85rem 12px;
-            font-size: 0.95rem;
+
+            color: var(--text);
+            padding: 14px 12px;
+            font-size: 0.9rem;
         }
 
         .custom-input::placeholder {
-            color: #555;
+            color: var(--text-muted);
+            opacity: 0.65;
         }
 
         .custom-input:focus {
-            outline: none;
             box-shadow: none;
         }
 
         .btn-show-pass {
             background: transparent;
             border: none;
-            color: #888;
+            color: var(--text-muted);
+
             padding: 0 15px;
-            height: 45px;
+            height: 48px;
+
             cursor: pointer;
             font-size: 1.1rem;
             transition: 0.2s;
         }
 
         .btn-show-pass:hover {
-            color: var(--yellow);
+            color: var(--accent);
         }
 
         /* LEMBRAR DE MIM */
 
         .form-check {
-            margin-top: 1.2rem;
-            margin-bottom: 1.2rem;
+            margin-top: 18px;
+            margin-bottom: 22px;
         }
 
         .form-check-label {
             font-size: 0.85rem;
-            color: #aaa;
+            color: var(--text-muted);
         }
 
         .form-check-input {
-            background-color: #1a1a1a;
-            border-color: #333;
+            background-color: var(--input-bg);
+            border-color: var(--input-border);
             cursor: pointer;
         }
 
         .form-check-input:checked {
-            background-color: var(--yellow);
-            border-color: var(--yellow);
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 0 3px var(--accent-shadow);
+            border-color: var(--accent);
         }
 
         /* BOTÃO ENTRAR */
 
         .btn-submit {
-            background: var(--yellow);
+            background: var(--accent);
             border: none;
             color: #000;
+
             font-weight: 700;
             font-size: 0.95rem;
-            padding: 0.85rem;
-            border-radius: 0.6rem;
+
+            padding: 14px;
+            border-radius: 9px;
+
             width: 100%;
             transition: all 0.2s ease;
-            margin-top: 0.35rem;
             cursor: pointer;
         }
 
         .btn-submit:hover {
-            background: var(--yellow-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(245, 197, 66, 0.25);
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-shadow);
         }
 
         /* LINK CADASTRO */
@@ -422,262 +468,207 @@
             text-align: center;
             font-size: 0.875rem;
             color: var(--text-muted);
-            margin-top: 1.5rem;
+            margin-top: 25px;
+            margin-bottom: 0;
         }
 
         .bottom-text a {
-            color: var(--yellow);
+            color: var(--accent);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .bottom-text a:hover {
             text-decoration: underline;
         }
 
-        /* RESPONSIVO */
+        /* =========================
+           MODO CLARO
+        ========================= */
+
+        body.light-mode {
+            --accent: #2585c7;
+            --accent-hover: #176da9;
+            --accent-shadow: rgba(37, 133, 199, 0.15);
+
+            --bg: #f5faff;
+            --panel: #ffffff;
+            --card-bg: #ffffff;
+            --border: #d5e6f3;
+
+            --text: #18364e;
+            --text-muted: #64809a;
+            --input-bg: #f0f7fc;
+            --input-border: #c9deef;
+
+            color: var(--text);
+        }
+
+        body.light-mode .info-panel {
+            background: linear-gradient(145deg, #ffffff, #eaf5fd);
+            border-right-color: #d5e6f3;
+        }
+
+        body.light-mode .form-area {
+            background: #f5faff;
+        }
+
+        body.light-mode .login-card {
+            background: #ffffff;
+            border-color: #d5e6f3;
+            box-shadow: 0 12px 40px rgba(39, 105, 150, 0.10);
+        }
+
+        body.light-mode .welcome-title,
+        body.light-mode .login-card h1 {
+            color: #18364e;
+        }
+
+        body.light-mode .welcome-description {
+            color: #64809a;
+        }
+
+        body.light-mode .input-group-custom {
+            background: #f0f7fc;
+            border-color: #c9deef;
+        }
+
+        body.light-mode .custom-input {
+            color: #18364e;
+        }
+
+        body.light-mode .custom-input::placeholder {
+            color: #91aabd;
+        }
+
+        body.light-mode .form-label {
+            color: #34566f;
+        }
+
+        body.light-mode .form-check-input {
+            background-color: #f0f7fc;
+            border-color: #aac6dc;
+        }
+
+        body.light-mode .theme-toggle {
+            background: #f0f7fc;
+            border-color: #c9deef;
+            color: #2585c7;
+        }
+
+        body.light-mode .btn-submit {
+            color: #ffffff;
+        }
+
+        /* CIRCUITOS AZUIS NO MODO CLARO */
+
+        body.light-mode .circuitos {
+            color: #2585c7;
+        }
+
+        body.light-mode .shape {
+            opacity: 0.3;
+        }
+
+        /* =========================
+           RESPONSIVIDADE
+        ========================= */
 
         @media (max-width: 900px) {
-            body {
-                flex-direction: column;
-                overflow-y: auto;
-            }
-
-            html, body {
-                height: auto;
-                min-height: 100%;
-                overflow-x: hidden;
+            .main-container {
+                grid-template-columns: 1fr;
             }
 
             .info-panel {
+                min-height: 430px;
+                padding: 40px 20px;
                 border-right: none;
                 border-bottom: 1px solid var(--border);
-                padding: 2rem 1.75rem;
-                height: auto;
-                min-height: 350px;
+            }
+
+            .logo-sipe {
+                width: 220px;
+                height: 220px;
+            }
+
+            .welcome-title {
+                font-size: 1.9rem;
+            }
+
+            .welcome-description {
+                font-size: 0.9rem;
             }
 
             .info-footer {
                 position: static;
-                margin-top: 2rem;
+                margin-top: 25px;
             }
 
             .form-area {
-                padding: 2rem 1rem;
-                height: auto;
-                min-height: 500px;
+                min-height: 600px;
+                padding: 35px 20px;
             }
         }
 
+        @media (max-width: 480px) {
+            .info-panel {
+                min-height: 370px;
+            }
 
-/* BOTÃO DE ALTERNAR TEMA */
+            .logo-sipe {
+                width: 175px;
+                height: 175px;
+            }
 
-.login-card {
-    position: relative;
-    padding-top: 3.5rem;
-}
+            .welcome-title {
+                font-size: 1.65rem;
+            }
 
-.theme-toggle {
-    position: absolute;
-    top: 16px;
-    right: 18px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 12px;
-    border-radius: 20px;
-    border: 1px solid #333;
-    background: #1a1a1a;
-    color: var(--yellow);
-    font-size: 0.78rem;
-    cursor: pointer;
-    transition: 0.2s;
-}
+            .login-card {
+                padding: 65px 23px 30px;
+            }
+        }
 
-.theme-toggle:hover {
-    opacity: 0.8;
-}
+        /* ACESSIBILIDADE: REDUZIR ANIMAÇÕES */
 
-/* MODO CLARO */
+        @media (prefers-reduced-motion: reduce) {
+            .logo-sipe {
+                animation: none;
+            }
 
-body.light-mode {
-    --yellow: #2585c7;
-    --yellow-hover: #176da9;
-    --bg: #e8f3fc;
-    --card-bg: #ffffff;
-    --border: #c9deef;
-    --text-muted: #64809a;
-
-    color: #18364e;
-}
-
-body.light-mode .info-panel {
-    background: linear-gradient(160deg, #d9edfc, #c5e2f7);
-    border-right-color: #c0d9ec;
-}
-
-body.light-mode .info-panel h2 {
-    color: #18364e;
-}
-
-body.light-mode .info-panel > p {
-    color: #58758d;
-}
-
-body.light-mode .info-list li {
-    color: #34566f;
-}
-
-body.light-mode .info-footer {
-    color: #7795ad;
-}
-
-body.light-mode .form-area {
-    background: var(--bg);
-}
-
-body.light-mode .login-card {
-    background: var(--card-bg);
-    border-color: var(--border);
-    box-shadow: 0 10px 35px rgba(39, 105, 150, 0.10);
-}
-
-body.light-mode .login-card h1 {
-    color: #18364e;
-}
-
-body.light-mode .form-label {
-    color: #34566f;
-}
-
-body.light-mode .input-group-custom {
-    background: #f0f7fc;
-    border-color: #c9deef;
-}
-
-body.light-mode .input-group-custom:focus-within {
-    border-color: #2585c7;
-    box-shadow: 0 0 0 3px rgba(37, 133, 199, 0.15);
-}
-
-body.light-mode .input-icon {
-    color: #64809a;
-}
-
-body.light-mode .custom-input {
-    color: #18364e;
-}
-
-body.light-mode .custom-input::placeholder {
-    color: #91aabd;
-}
-
-body.light-mode .btn-show-pass {
-    color: #64809a;
-}
-
-body.light-mode .form-check-label {
-    color: #58758d;
-}
-
-body.light-mode .form-check-input {
-    background-color: #f0f7fc;
-    border-color: #aac6dc;
-}
-
-body.light-mode .bottom-text {
-    color: #64809a;
-}
-
-body.light-mode .theme-toggle {
-    background: #e8f3fc;
-    border-color: #c9deef;
-    color: #2585c7;
-}
-
-/* MANTÉM A MENSAGEM DE SUCESSO VERDE E ERRO VERMELHA */
-
-body.light-mode .login-alert.success {
-    background: rgba(25, 135, 84, 0.10);
-}
-
-body.light-mode .login-alert.error {
-    background: rgba(220, 53, 69, 0.10);
-}
-
-/* CIRCUITOS AZUIS NO MODO CLARO */
-
-/* CIRCUITOS AZUIS NO MODO CLARO */
-
-body.light-mode .circuitos g {
-    stroke: #2585c7;
-}
-
-body.light-mode .circuitos g[fill="#f5c542"] {
-    fill: #2585c7;
-}
-
-body.light-mode .circuitos path {
-    stroke: #2585c7;
-    stroke-width: 2px;
-}
-
-body.light-mode .circuitos circle {
-    fill: #2585c7;
-}
-body.light-mode .shape {
-    opacity: 0.45;
-}
-
-body.light-mode .s1 {
-    background: #2585c7;
-}
-
-body.light-mode .s2 {
-    border-bottom-color: #2585c7;
-}
-
-body.light-mode .s3 {
-    border-color: #2585c7;
-}
-
-body.light-mode .s4 {
-    background: #2585c7;
-}
-
-body.light-mode .s5 {
-    background: #2585c7;
-}
-
-body.light-mode .s6 {
-    background: #2585c7;
-}
+            * {
+                transition-duration: 0.01ms !important;
+            }
+        }
 
     </style>
 </head>
 
 <body>
 
-    <!-- PAINEL ESQUERDO -->
+<div class="main-container">
 
-    <div class="info-panel">
+    <!-- PAINEL ESQUERDO: LOGO E BOAS-VINDAS -->
+
+    <section class="info-panel">
+
+        <!-- CIRCUITOS -->
 
         <svg class="circuitos" viewBox="0 0 500 500"
              xmlns="http://www.w3.org/2000/svg">
 
-            <g fill="none" stroke="#f5c542"
-               stroke-width="2" stroke-linecap="round">
-
+            <g>
                 <path d="M20 60 H100 V120 H160"/>
                 <path d="M480 100 H390 V160 H330"/>
                 <path d="M10 300 H90 V250 H150"/>
                 <path d="M490 350 H400 V300 H340"/>
                 <path d="M100 480 V420 H180 V380"/>
                 <path d="M400 10 V80 H340 V120"/>
-
+                <path d="M20 180 H70 V220 H120"/>
+                <path d="M480 220 H430 V260 H380"/>
             </g>
 
-            <g fill="#f5c542">
+            <g>
                 <circle cx="20" cy="60" r="5"/>
                 <circle cx="160" cy="120" r="5"/>
                 <circle cx="480" cy="100" r="5"/>
@@ -687,7 +678,10 @@ body.light-mode .s6 {
                 <circle cx="490" cy="350" r="5"/>
                 <circle cx="340" cy="300" r="5"/>
             </g>
+
         </svg>
+
+        <!-- FORMAS DECORATIVAS -->
 
         <div class="shape s1"></div>
         <div class="shape s2"></div>
@@ -696,81 +690,83 @@ body.light-mode .s6 {
         <div class="shape s5"></div>
         <div class="shape s6"></div>
 
-        <div class="brand">
+        <!-- CONTEÚDO CENTRAL -->
 
-            <img id="logoSipe"
-     src="{% static 'img/SipeLogoAmarela.png' %}"
-     data-logo-dark="{% static 'img/SipeLogoAmarela.png' %}"
-     data-logo-light="{% static 'img/SipeLogoAzul.png' %}"
-     alt="Logo SIPE"
-     class="logo-sipe">
+        <div class="brand-content">
+
+            <img
+                id="logoSipe"
+                src="{% static 'img/SipeLogoAmarela.png' %}"
+                data-logo-dark="{% static 'img/SipeLogoAmarela.png' %}"
+                data-logo-light="{% static 'img/SipeLogoAzul.png' %}"
+                alt="Logo SIPE"
+                class="logo-sipe"
+            >
+
+            <h2 class="welcome-title">
+                Seja bem-vindo<br>
+                ao <span>SIPE.</span>
+            </h2>
+
+            <p class="welcome-description">
+                Organize suas matérias, defina metas com prazo,
+                monte sua semana e acompanhe cada hora de estudo.
+                Tudo em um só lugar.
+            </p>
+
         </div>
-
-        <h2>Seja bem-vindo<br>ao <span>SIPE</span>.</h2>
-
-        <p>
-            Organize suas matérias, defina metas com prazo, monte sua semana
-            e acompanhe cada hora de estudo — tudo em um só lugar.
-        </p>
-
-        <ul class="info-list">
-            <li>
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Acesse seu painel de progresso</span>
-            </li>
-
-            <li>
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Crie matérias e defina metas de horas</span>
-            </li>
-
-            <li>
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Registre sessões e acompanhe sua sequência</span>
-            </li>
-
-            <li>
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Planeje a semana com o cronograma</span>
-            </li>
-        </ul>
 
         <div class="info-footer">
             © 2026 SIPE — Sistema de Planejamento de Estudos
         </div>
 
-    </div>
+    </section>
 
-    <!-- FORMULÁRIO DE LOGIN -->
 
-    <div class="form-area">
+    <!-- PAINEL DIREITO: LOGIN -->
+
+    <main class="form-area">
 
         <div class="login-card">
 
-            <!-- MENSAGEM ÚNICA -->
+            <!-- ALTERNAR TEMA -->
+
+            <button type="button" class="theme-toggle" id="themeToggle">
+                <i class="bi bi-sun-fill" id="themeIcon"></i>
+                <span id="themeText">Modo claro</span>
+            </button>
 
 
-<button type="button" class="theme-toggle" id="themeToggle">
-    <i class="bi bi-sun-fill" id="themeIcon"></i>
-    <span id="themeText">Modo claro</span>
-</button>
+            <!-- MENSAGENS DJANGO -->
 
+            {% if messages %}
+                {% for message in messages %}
 
-          {% if messages %}
-    {% for message in messages %}
-        <div class="login-alert {% if message.tags == 'error' %}error{% elif message.tags == 'success' %}success{% else %}error{% endif %}"
-             role="alert">
+                    <div class="login-alert
+                        {% if message.tags == 'error' %}
+                            error
+                        {% elif message.tags == 'success' %}
+                            success
+                        {% else %}
+                            error
+                        {% endif %}"
+                        role="alert">
 
-            {% if message.tags == 'error' %}
-                <i class="bi bi-exclamation-circle-fill"></i>
-            {% else %}
-                <i class="bi bi-check-circle-fill"></i>
+                        {% if message.tags == 'error' %}
+                            <i class="bi bi-exclamation-circle-fill"></i>
+                        {% else %}
+                            <i class="bi bi-check-circle-fill"></i>
+                        {% endif %}
+
+                        <span>{{ message }}</span>
+
+                    </div>
+
+                {% endfor %}
             {% endif %}
 
-            <span>{{ message }}</span>
-        </div>
-    {% endfor %}
-{% endif %}
+
+            <!-- TÍTULO -->
 
             <h1>Login<span>.</span></h1>
 
@@ -778,8 +774,13 @@ body.light-mode .s6 {
                 Entre com suas credenciais para continuar
             </p>
 
+
+            <!-- FORMULÁRIO -->
+
             <form method="POST" action="{% url 'login' %}">
+
                 {% csrf_token %}
+
 
                 <!-- EMAIL -->
 
@@ -804,7 +805,9 @@ body.light-mode .s6 {
                         >
 
                     </div>
+
                 </div>
+
 
                 <!-- SENHA -->
 
@@ -837,9 +840,11 @@ body.light-mode .s6 {
                         </button>
 
                     </div>
+
                 </div>
 
-                <!-- LEMBRAR -->
+
+                <!-- LEMBRAR DE MIM -->
 
                 <div class="form-check">
 
@@ -856,13 +861,18 @@ body.light-mode .s6 {
 
                 </div>
 
-                <!-- BOTÃO -->
+
+                <!-- BOTÃO ENTRAR -->
 
                 <button type="submit" class="btn-submit">
-                    Entrar <i class="bi bi-arrow-right"></i>
+                    Entrar
+                    <i class="bi bi-arrow-right"></i>
                 </button>
 
             </form>
+
+
+            <!-- CADASTRO -->
 
             <p class="bottom-text">
                 Não tem conta?
@@ -871,90 +881,117 @@ body.light-mode .s6 {
 
         </div>
 
-    </div>
+    </main>
 
-    <script>
+</div>
 
-// ALTERNAR ENTRE MODO CLARO E ESCURO
 
-const themeToggle = document.getElementById('themeToggle');
-const themeIcon = document.getElementById('themeIcon');
-const themeText = document.getElementById('themeText');
+<script>
 
-const logoSipe = document.getElementById('logoSipe');
+    // ELEMENTOS DO TEMA
 
-// Recupera o tema salvo
-let temaSalvo = localStorage.getItem('sipe-tema') || 'dark';
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
 
-function aplicarTema(tema) {
+    const logoSipe = document.getElementById('logoSipe');
 
-    document.body.classList.toggle('light-mode', tema === 'light');
 
-    if (tema === 'light') {
+    // RECUPERAR TEMA SALVO
 
-        themeIcon.className = 'bi bi-moon-fill';
-        themeText.textContent = 'Modo escuro';
+    let temaSalvo = localStorage.getItem('sipe-tema') || 'dark';
 
-        logoSipe.src = logoSipe.dataset.logoLight;
-        logoSipe.className = 'logo-clara';
 
-    } else {
+    // APLICAR TEMA
 
-        themeIcon.className = 'bi bi-sun-fill';
-        themeText.textContent = 'Modo claro';
+    function aplicarTema(tema) {
 
-        logoSipe.src = logoSipe.dataset.logoDark;
-        logoSipe.className = 'logo-escura';
+        document.body.classList.toggle(
+            'light-mode',
+            tema === 'light'
+        );
+
+        if (tema === 'light') {
+
+            themeIcon.className = 'bi bi-moon-fill';
+            themeText.textContent = 'Modo escuro';
+
+            logoSipe.src = logoSipe.dataset.logoLight;
+
+        } else {
+
+            themeIcon.className = 'bi bi-sun-fill';
+            themeText.textContent = 'Modo claro';
+
+            logoSipe.src = logoSipe.dataset.logoDark;
+
+        }
+
+        localStorage.setItem('sipe-tema', tema);
 
     }
 
-    localStorage.setItem('sipe-tema', tema);
-}
 
-// Aplica o tema ao abrir a página
-aplicarTema(temaSalvo);
-
-// Alterna o tema ao clicar
-themeToggle.addEventListener('click', function () {
-
-    temaSalvo = document.body.classList.contains('light-mode')
-        ? 'dark'
-        : 'light';
+    // APLICAR AO ABRIR A PÁGINA
 
     aplicarTema(temaSalvo);
 
-});
+
+    // ALTERNAR TEMA
+
+    themeToggle.addEventListener('click', function () {
+
+        temaSalvo = document.body.classList.contains('light-mode')
+            ? 'dark'
+            : 'light';
+
+        aplicarTema(temaSalvo);
+
+    });
 
 
-// MOSTRAR E OCULTAR SENHA
+    // MOSTRAR E OCULTAR SENHA
 
-const btnVerSenha = document.getElementById('btnVerSenha');
-const inputSenha = document.getElementById('password');
-const iconeOlho = document.getElementById('iconeOlho');
+    const btnVerSenha = document.getElementById('btnVerSenha');
+    const inputSenha = document.getElementById('password');
+    const iconeOlho = document.getElementById('iconeOlho');
 
-btnVerSenha.addEventListener('click', function () {
 
-    if (inputSenha.type === 'password') {
+    btnVerSenha.addEventListener('click', function () {
 
-        inputSenha.type = 'text';
+        if (inputSenha.type === 'password') {
 
-        iconeOlho.classList.replace('bi-eye', 'bi-eye-slash');
+            inputSenha.type = 'text';
 
-        btnVerSenha.setAttribute('aria-label', 'Ocultar senha');
+            iconeOlho.classList.replace(
+                'bi-eye',
+                'bi-eye-slash'
+            );
 
-    } else {
+            btnVerSenha.setAttribute(
+                'aria-label',
+                'Ocultar senha'
+            );
 
-        inputSenha.type = 'password';
+        } else {
 
-        iconeOlho.classList.replace('bi-eye-slash', 'bi-eye');
+            inputSenha.type = 'password';
 
-        btnVerSenha.setAttribute('aria-label', 'Mostrar senha');
+            iconeOlho.classList.replace(
+                'bi-eye-slash',
+                'bi-eye'
+            );
 
-    }
+            btnVerSenha.setAttribute(
+                'aria-label',
+                'Mostrar senha'
+            );
 
-});
+        }
 
-    </script>
+    });
+
+</script>
 
 </body>
 </html>

@@ -1,23 +1,31 @@
 
 <!DOCTYPE html>
 {% load static %}
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Conta - SIPE</title>
+    <title>Criar conta - SIPE</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <style>
         :root {
-            --yellow: #f5c542;
-            --yellow-hover: #e6b635;
+            /* MODO ESCURO */
+            --accent: #f5c542;
+            --accent-hover: #e6b635;
+            --accent-shadow: rgba(245, 197, 66, 0.18);
+
             --bg: #0a0a0a;
-            --card-bg: #111111;
-            --border: #222222;
+            --panel: #101010;
+            --card-bg: #141414;
+            --border: #292929;
+
+            --text: #ffffff;
             --text-muted: #888888;
+            --input-bg: #1b1b1b;
+            --input-border: #303030;
         }
 
         * {
@@ -28,188 +36,222 @@
 
         html, body {
             width: 100%;
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
+            min-height: 100%;
         }
 
         body {
             background: var(--bg);
-            color: #ffffff;
+            color: var(--text);
             font-family: 'Segoe UI', system-ui, sans-serif;
             min-height: 100vh;
-            height: 100vh;
-            display: flex;
+        }
+
+        /* ESTRUTURA PRINCIPAL */
+
+        .main-container {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
         }
 
         /* PAINEL ESQUERDO */
 
         .info-panel {
-            flex: 1;
-            height: 100vh;
-            min-height: 0;
-            background: linear-gradient(160deg, #0d0d0d 0%, #111111 100%);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 3rem 3.5rem;
             position: relative;
+            min-height: 100vh;
+            background: var(--panel);
+            border-right: 1px solid var(--border);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px;
             overflow: hidden;
         }
 
-        .brand {
-            margin-bottom: 2.5rem;
-        }
+        .brand-content {
+            position: relative;
+            z-index: 2;
 
-        .brand-name {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--yellow);
-            letter-spacing: 1px;
-        }
-
-        .brand-sub {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 0.2rem;
-        }
-
-        .info-panel h2 {
-            font-size: 2rem;
-            font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 1rem;
-        }
-
-        .info-panel h2 span {
-            color: var(--yellow);
-        }
-
-        .info-panel > p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.65;
-            margin-bottom: 2rem;
-            max-width: 380px;
-        }
-
-        .info-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .info-list li {
             display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 1.1rem;
-            font-size: 0.9rem;
-            color: #cccccc;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+
+            width: 100%;
+            max-width: 520px;
         }
 
-        .info-list li i {
-            color: var(--yellow);
-            font-size: 1.1rem;
-            margin-top: 2px;
+        /* LOGO */
+
+        .logo-sipe {
+            width: 280px;
+            height: 280px;
+            max-width: 75%;
+            object-fit: contain;
+            display: block;
+
+            animation: logoFlutuando 4s ease-in-out infinite;
+
+            filter: drop-shadow(0 8px 20px rgba(245, 197, 66, 0.08));
         }
 
-        .info-footer {
+        @keyframes logoFlutuando {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* TEXTO DE BOAS-VINDAS */
+
+        .welcome-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .welcome-title span {
+            color: var(--accent);
+        }
+
+        .welcome-description {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 390px;
+        }
+
+        /* CIRCUITOS */
+
+        .circuitos {
             position: absolute;
-            bottom: 1.5rem;
-            left: 3.5rem;
-            font-size: 0.75rem;
-            color: #555555;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.18;
+            pointer-events: none;
+            color: var(--accent);
         }
 
-        /* DECORAÇÕES */
+        .circuitos path {
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+        }
+
+        .circuitos circle {
+            fill: currentColor;
+        }
 
         .shape {
             position: absolute;
-            opacity: 0.45;
             pointer-events: none;
+            opacity: 0.35;
         }
 
         .s1 {
-            width: 14px;
-            height: 14px;
-            background: #2dd4bf;
+            width: 13px;
+            height: 13px;
+            background: var(--accent);
             border-radius: 50%;
-            top: 12%;
-            right: 18%;
+            top: 15%;
+            right: 15%;
         }
 
         .s2 {
             width: 0;
             height: 0;
-            border-left: 10px solid transparent;
-            border-right: 10px solid transparent;
-            border-bottom: 16px solid #14b8a6;
-            top: 18%;
-            right: 10%;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 16px solid var(--accent);
+            top: 25%;
+            right: 8%;
         }
 
         .s3 {
             width: 22px;
             height: 22px;
-            border: 2px solid #a78bfa;
+            border: 2px solid var(--accent);
             transform: rotate(45deg);
-            bottom: 28%;
-            right: 16%;
+            bottom: 22%;
+            right: 15%;
         }
 
         .s4 {
-            width: 32px;
+            width: 30px;
             height: 3px;
-            background: #c084fc;
+            background: var(--accent);
             transform: rotate(-30deg);
-            bottom: 22%;
+            bottom: 15%;
             right: 8%;
         }
 
         .s5 {
-            width: 16px;
-            height: 16px;
-            background: #f43f5e;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
             border-radius: 50%;
-            top: 10%;
-            right: 6%;
-            opacity: 0.35;
+            top: 12%;
+            left: 12%;
         }
 
         .s6 {
-            width: 14px;
-            height: 14px;
-            background: var(--yellow);
+            width: 13px;
+            height: 13px;
+            background: var(--accent);
             transform: rotate(45deg);
-            top: 28%;
-            right: 4%;
+            bottom: 30%;
+            left: 9%;
         }
 
-        /* FORMULÁRIO */
+        .info-footer {
+            position: absolute;
+            bottom: 22px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        /* ÁREA DO CADASTRO */
 
         .form-area {
-            flex: 1;
-            height: 100vh;
-            min-height: 0;
+            min-height: 100vh;
+            background: var(--bg);
+
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
-            background: var(--bg);
-            overflow: hidden;
+
+            padding: 25px;
+            position: relative;
         }
 
         .register-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 1.25rem;
-            padding: 2.25rem;
-            width: 100%;
-            max-width: 420px;
-            animation: fadeUp 0.5s ease-out;
+            border-radius: 18px;
+
+            padding: 55px 35px 28px;
+
+            animation: fadeUp 0.6s ease-out;
+
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
         }
 
         @keyframes fadeUp {
@@ -217,152 +259,64 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
+        /* ALTERNAR TEMA */
+
+        .theme-toggle {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 12px;
+            border-radius: 20px;
+
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--accent);
+
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .theme-toggle:hover {
+            opacity: 0.75;
+        }
+
+        /* TÍTULO */
+
         .register-card h1 {
-            font-size: 1.7rem;
+            font-size: 1.8rem;
             font-weight: 800;
-            margin-bottom: 0.3rem;
+            color: var(--text);
+            margin-bottom: 6px;
         }
 
         .register-card h1 span {
-            color: var(--yellow);
+            color: var(--accent);
         }
 
-        .register-card .subtitle {
+        .subtitle {
             color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
+            font-size: 0.88rem;
+            margin-bottom: 22px;
         }
 
-        /* CAMPOS */
+        /* MENSAGENS */
 
-        .form-label {
+        .alert {
             font-size: 0.85rem;
-            font-weight: 500;
-            color: #cccccc;
-            margin-bottom: 0.35rem;
-        }
-
-        .form-control {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            color: #ffffff;
-            border-radius: 0.6rem;
-            padding: 0.65rem 1rem;
-            font-size: 0.95rem;
-        }
-
-        .form-control:focus {
-            background: #1a1a1a;
-            border-color: var(--yellow);
-            color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
-        }
-
-        .form-control::placeholder {
-            color: #555555;
-        }
-
-        .input-group-text {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            color: var(--yellow);
-            border-radius: 0.6rem 0 0 0.6rem;
-        }
-
-        .input-group .form-control {
-            border-radius: 0 0.6rem 0.6rem 0;
-        }
-
-        .input-group .form-control:focus {
-            box-shadow: none;
-        }
-
-        /* MOSTRAR SENHA */
-
-        .btn-show-pass {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-left: none;
-            color: #888888;
-            border-radius: 0 0.6rem 0.6rem 0;
-            padding: 0 0.9rem;
-            cursor: pointer;
-        }
-
-        .btn-show-pass:hover {
-            color: var(--yellow);
-        }
-
-        /* TERMOS */
-
-        .form-check-label {
-            font-size: 0.8rem;
-            color: #aaaaaa;
-        }
-
-        .form-check-label a {
-            color: var(--yellow);
-            text-decoration: none;
-        }
-
-        .form-check-label a:hover {
-            text-decoration: underline;
-        }
-
-        .form-check-input {
-            background-color: #1a1a1a;
-            border-color: #333333;
-        }
-
-        .form-check-input:checked {
-            background-color: var(--yellow);
-            border-color: var(--yellow);
-        }
-
-        /* BOTÃO CADASTRAR */
-
-        .btn-submit {
-            background: var(--yellow);
-            border: none;
-            color: #000000;
-            font-weight: 700;
-            padding: 0.75rem;
-            border-radius: 0.6rem;
-            width: 100%;
-            cursor: pointer;
-        }
-
-        .btn-submit:hover {
-            background: var(--yellow-hover);
-        }
-
-        /* LINK INFERIOR */
-
-        .bottom-text {
-            text-align: center;
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin-top: 1.35rem;
-        }
-
-        .bottom-text a {
-            color: var(--yellow);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .bottom-text a:hover {
-            text-decoration: underline;
-        }
-
-        .mb-3 {
-            margin-bottom: 0.9rem !important;
+            border-radius: 8px;
         }
 
         .field-error {
@@ -371,262 +325,327 @@
             margin-top: 5px;
         }
 
-        .alert {
+        /* CAMPOS */
+
+        .form-label {
             font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 7px;
         }
 
-        /* CIRCUITOS DECORATIVOS */
-
-        .circuitos {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            opacity: 0.22;
-            pointer-events: none;
-            z-index: 0;
+        .form-control {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text);
+            border-radius: 0 9px 9px 0;
+            padding: 11px 12px;
+            font-size: 0.9rem;
         }
 
-        .info-panel > *:not(.circuitos) {
-            position: relative;
+        .form-control:focus {
+            background: var(--input-bg);
+            border-color: var(--accent);
+            color: var(--text);
+            box-shadow: 0 0 0 3px var(--accent-shadow);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+            opacity: 0.65;
+        }
+
+        .input-group-text {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--accent);
+            border-radius: 9px 0 0 9px;
+            padding: 0 13px;
+        }
+
+        .input-group .form-control:focus {
             z-index: 1;
         }
 
-        /* ================================= */
-        /* MODO CLARO */
-        /* ================================= */
+        /* MOSTRAR SENHA */
+
+        .btn-show-pass {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-left: none;
+            color: var(--text-muted);
+            border-radius: 0 9px 9px 0;
+            padding: 0 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-show-pass:hover {
+            color: var(--accent);
+        }
+
+        /* TERMOS */
+
+        .form-check {
+            margin-top: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-check-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .form-check-label a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .form-check-label a:hover {
+            text-decoration: underline;
+        }
+
+        .form-check-input {
+            background-color: var(--input-bg);
+            border-color: var(--input-border);
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 0 3px var(--accent-shadow);
+        }
+
+        /* BOTÃO CADASTRAR */
+
+        .btn-submit {
+            background: var(--accent);
+            border: none;
+            color: #000000;
+
+            font-weight: 700;
+            font-size: 0.95rem;
+
+            padding: 13px;
+            border-radius: 9px;
+
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-shadow);
+        }
+
+        /* LINK LOGIN */
+
+        .bottom-text {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 22px;
+            margin-bottom: 0;
+        }
+
+        .bottom-text a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+
+        .mb-3 {
+            margin-bottom: 0.85rem !important;
+        }
+
+        /* =========================
+           MODO CLARO
+        ========================= */
 
         body.light-mode {
-            --yellow: #287fbd;
-            --yellow-hover: #1d6da8;
-            --bg: #eef5fc;
-            --card-bg: #ffffff;
-            --border: #cbddec;
-            --text-muted: #647b91;
+            --accent: #2585c7;
+            --accent-hover: #176da9;
+            --accent-shadow: rgba(37, 133, 199, 0.15);
 
-            background: var(--bg);
-            color: #193b5c;
+            --bg: #f5faff;
+            --panel: #ffffff;
+            --card-bg: #ffffff;
+            --border: #d5e6f3;
+
+            --text: #18364e;
+            --text-muted: #64809a;
+            --input-bg: #f0f7fc;
+            --input-border: #c9deef;
+
+            color: var(--text);
             color-scheme: light;
         }
 
-        /* PAINEL ESQUERDO */
-
         body.light-mode .info-panel {
-            background: linear-gradient(160deg, #e4f1fc 0%, #f4f9ff 100%);
-            border-right-color: #cbddec;
+            background: linear-gradient(145deg, #ffffff, #eaf5fd);
+            border-right-color: #d5e6f3;
         }
 
-        body.light-mode .brand-name,
-        body.light-mode .info-panel h2 span {
-            color: #287fbd;
+        body.light-mode .form-area {
+            background: #f5faff;
         }
 
-        body.light-mode .brand-sub,
-        body.light-mode .info-panel > p {
-            color: #647b91;
+        body.light-mode .register-card {
+            background: #ffffff;
+            border-color: #d5e6f3;
+            box-shadow: 0 12px 40px rgba(39, 105, 150, 0.10);
         }
 
-        body.light-mode .info-list li {
-            color: #365570;
+        body.light-mode .welcome-title,
+        body.light-mode .register-card h1 {
+            color: #18364e;
         }
 
-        body.light-mode .info-list li i {
-            color: #287fbd;
+        body.light-mode .welcome-description {
+            color: #64809a;
+        }
+
+        body.light-mode .form-control {
+            background: #f0f7fc;
+            border-color: #c9deef;
+            color: #18364e;
+        }
+
+        body.light-mode .form-control:focus {
+            background: #ffffff;
+            border-color: #2585c7;
+            color: #18364e;
+        }
+
+        body.light-mode .form-control::placeholder {
+            color: #91aabd;
+        }
+
+        body.light-mode .input-group-text {
+            background: #e8f2fb;
+            border-color: #c9deef;
+            color: #2585c7;
+        }
+
+        body.light-mode .btn-show-pass {
+            background: #f0f7fc;
+            border-color: #c9deef;
+            color: #64809a;
+        }
+
+        body.light-mode .theme-toggle {
+            background: #f0f7fc;
+            border-color: #c9deef;
+            color: #2585c7;
+        }
+
+        body.light-mode .form-check-input {
+            background-color: #ffffff;
+            border-color: #aac6dc;
+        }
+
+        body.light-mode .form-check-input:checked {
+            background-color: #2585c7;
+            border-color: #2585c7;
+        }
+
+        body.light-mode .btn-submit {
+            background: #2585c7;
+            color: #ffffff;
+        }
+
+        body.light-mode .btn-submit:hover {
+            background: #176da9;
+        }
+
+        body.light-mode .circuitos {
+            color: #2585c7;
+        }
+
+        body.light-mode .shape {
+            opacity: 0.3;
         }
 
         body.light-mode .info-footer {
             color: #8196aa;
         }
 
-        /* DECORAÇÕES */
-
-        body.light-mode .s6 {
-            background: #287fbd;
-        }
-
-        /* FORMULÁRIO */
-
-        body.light-mode .form-area {
-            background: #eef5fc;
-        }
-
-        body.light-mode .register-card {
-            background: #ffffff;
-            border-color: #cbddec;
-            box-shadow: 0 10px 35px rgba(35, 91, 135, 0.08);
-        }
-
-        body.light-mode .register-card h1 {
-            color: #193b5c;
-        }
-
-        body.light-mode .register-card h1 span {
-            color: #287fbd;
-        }
-
-        body.light-mode .register-card .subtitle {
-            color: #647b91;
-        }
-
-        /* RÓTULOS */
-
-        body.light-mode .form-label {
-            color: #365570;
-        }
-
-        /* CAMPOS */
-
-        body.light-mode .form-control,
-        body.light-mode .input-group .form-control {
-            background: #f5f9ff;
-            border-color: #cbddec;
-            color: #193b5c;
-        }
-
-        body.light-mode .form-control:focus {
-            background: #ffffff;
-            border-color: #287fbd;
-            color: #193b5c;
-            box-shadow: 0 0 0 3px rgba(40, 127, 189, 0.15);
-        }
-
-        body.light-mode .form-control::placeholder {
-            color: #91a5b8;
-        }
-
-        /* ÍCONES DOS CAMPOS */
-
-        body.light-mode .input-group-text {
-            background: #e8f2fb;
-            border-color: #cbddec;
-            color: #287fbd;
-        }
-
-        /* MOSTRAR SENHA */
-
-        body.light-mode .btn-show-pass {
-            background: #f5f9ff;
-            border-color: #cbddec;
-            color: #647b91;
-        }
-
-        body.light-mode .btn-show-pass:hover {
-            color: #287fbd;
-        }
-
-        /* TERMOS */
-
-        body.light-mode .form-check-label {
-            color: #647b91;
-        }
-
-        body.light-mode .form-check-label a {
-            color: #287fbd;
-        }
-
-        body.light-mode .form-check-input {
-            background-color: #ffffff;
-            border-color: #a9c3d9;
-        }
-
-        body.light-mode .form-check-input:checked {
-            background-color: #287fbd;
-            border-color: #287fbd;
-        }
-
-        /* BOTÃO CADASTRAR */
-
-        body.light-mode .btn-submit {
-            background: #287fbd;
-            color: #ffffff;
-        }
-
-        body.light-mode .btn-submit:hover {
-            background: #1d6da8;
-        }
-
-        /* LINK PARA LOGIN */
-
-        body.light-mode .bottom-text {
-            color: #647b91;
-        }
-
-        body.light-mode .bottom-text a {
-            color: #287fbd;
-        }
-
-        /* CIRCUITOS */
-
-        body.light-mode .circuitos g {
-            stroke: #287fbd;
-        }
-
-        body.light-mode .circuitos g[fill="#f5c542"] {
-            fill: #287fbd;
-        }
-
-        body.light-mode .circuitos circle {
-            fill: #287fbd;
-        }
-
-        /* ALERTAS */
-
-        body.light-mode .alert {
-            color: #193b5c;
+        body.light-mode .field-error {
+            color: #dc3545;
         }
 
         /* RESPONSIVIDADE */
 
         @media (max-width: 900px) {
-            html, body {
-                height: auto;
-                min-height: 100%;
-                overflow: auto;
-            }
 
-            body {
-                flex-direction: column;
-                height: auto;
-                min-height: 100vh;
+            .main-container {
+                grid-template-columns: 1fr;
             }
 
             .info-panel {
-                height: auto;
-                min-height: 400px;
+                min-height: 420px;
+                padding: 35px 20px;
                 border-right: none;
                 border-bottom: 1px solid var(--border);
-                padding: 2rem 1.75rem;
+            }
+
+            .logo-sipe {
+                width: 210px;
+                height: 210px;
+            }
+
+            .welcome-title {
+                font-size: 1.9rem;
+            }
+
+            .welcome-description {
+                font-size: 0.9rem;
             }
 
             .info-footer {
                 position: static;
-                margin-top: 2rem;
+                margin-top: 25px;
             }
 
             .form-area {
-                height: auto;
-                min-height: 600px;
-                padding: 2rem 1rem;
-                overflow: visible;
-            }
-
-            .register-card {
-                margin: auto;
+                min-height: 650px;
+                padding: 30px 20px;
             }
         }
 
         @media (max-width: 480px) {
+
             .info-panel {
-                padding: 2rem 1.25rem;
+                min-height: 360px;
             }
 
-            .info-panel h2 {
-                font-size: 1.6rem;
+            .logo-sipe {
+                width: 170px;
+                height: 170px;
+            }
+
+            .welcome-title {
+                font-size: 1.65rem;
             }
 
             .register-card {
-                padding: 1.5rem;
+                padding: 55px 22px 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .logo-sipe {
+                animation: none;
             }
         }
 
@@ -635,28 +654,29 @@
 
 <body>
 
+<div class="main-container">
+
     <!-- PAINEL ESQUERDO -->
 
-    <div class="info-panel">
+    <section class="info-panel">
 
         <!-- CIRCUITOS DECORATIVOS -->
 
         <svg class="circuitos" viewBox="0 0 500 500"
              xmlns="http://www.w3.org/2000/svg">
 
-            <g fill="none" stroke="#f5c542"
-               stroke-width="2" stroke-linecap="round">
-
+            <g>
                 <path d="M20 60 H100 V120 H160"/>
                 <path d="M480 100 H390 V160 H330"/>
                 <path d="M10 300 H90 V250 H150"/>
                 <path d="M490 350 H400 V300 H340"/>
                 <path d="M100 480 V420 H180 V380"/>
                 <path d="M400 10 V80 H340 V120"/>
-
+                <path d="M20 180 H70 V220 H120"/>
+                <path d="M480 220 H430 V260 H380"/>
             </g>
 
-            <g fill="#f5c542">
+            <g>
                 <circle cx="20" cy="60" r="5"/>
                 <circle cx="160" cy="120" r="5"/>
                 <circle cx="480" cy="100" r="5"/>
@@ -669,6 +689,8 @@
 
         </svg>
 
+        <!-- FORMAS -->
+
         <div class="shape s1"></div>
         <div class="shape s2"></div>
         <div class="shape s3"></div>
@@ -676,64 +698,69 @@
         <div class="shape s5"></div>
         <div class="shape s6"></div>
 
-        <div class="brand">
-            <div class="brand-name">SIPE.</div>
-            <div class="brand-sub">Sistema de Gerenciamento de Tarefas</div>
+        <!-- LOGO E TEXTO -->
+
+        <div class="brand-content">
+
+            <img
+                id="logoSipe"
+                src="{% static 'img/SipeLogoAmarela.png' %}"
+                data-logo-dark="{% static 'img/SipeLogoAmarela.png' %}"
+                data-logo-light="{% static 'img/SipeLogoAzul.png' %}"
+                alt="Logo SIPE"
+                class="logo-sipe"
+            >
+
+            <h2 class="welcome-title">
+                Crie sua conta<br>
+                Agora no <span>SIPE.</span>
+            </h2>
+
+            <p class="welcome-description">
+                Crie sua conta e comece a organizar seus estudos.
+                Planeje suas atividades, acompanhe seus prazos
+                e conquiste seus objetivos.
+            </p>
+
         </div>
-
-        <h2>
-            Organize suas tarefas.<br>
-            <span>Conquiste seus objetivos.</span>
-        </h2>
-
-        <p>
-            Crie sua conta e comece a organizar suas atividades
-            de maneira simples e eficiente.
-        </p>
-
-        <ul class="info-list">
-
-            <li>
-                <i class="bi bi-check-circle-fill"></i>
-                Organize suas tarefas em um só lugar.
-            </li>
-
-            <li>
-                <i class="bi bi-calendar-check-fill"></i>
-                Acompanhe seus prazos e compromissos.
-            </li>
-
-            <li>
-                <i class="bi bi-graph-up-arrow"></i>
-                Gerencie suas atividades com facilidade.
-            </li>
-
-        </ul>
 
         <div class="info-footer">
-            Sistema de Gerenciamento de Tarefas - Projeto Didático
+            © 2026 SIPE — Sistema de Planejamento de Estudos
         </div>
 
-    </div>
+    </section>
 
-    <!-- FORMULÁRIO À DIREITA -->
 
-    <div class="form-area">
+    <!-- PAINEL DIREITO: CADASTRO -->
+
+    <main class="form-area">
 
         <div class="register-card">
+
+            <!-- ALTERNAR TEMA -->
+
+            <button type="button" class="theme-toggle" id="themeToggle">
+                <i class="bi bi-sun-fill" id="themeIcon"></i>
+                <span id="themeText">Modo claro</span>
+            </button>
+
+
+            <!-- TÍTULO -->
 
             <h1>Criar Conta<span>.</span></h1>
 
             <p class="subtitle">
-                Preencha os dados para se cadastrar
+                Preencha seus dados para começar
             </p>
 
-            <!-- MENSAGENS DO DJANGO -->
+
+            <!-- MENSAGENS DJANGO -->
 
             {% if messages %}
                 {% for message in messages %}
 
-                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                         role="alert">
 
                         {{ message }}
 
@@ -747,17 +774,19 @@
                 {% endfor %}
             {% endif %}
 
-            <!-- FORMULÁRIO DE CADASTRO -->
+
+            <!-- FORMULÁRIO -->
 
             <form method="POST" action="{% url 'cadastro' %}">
 
                 {% csrf_token %}
 
+
                 <!-- NOME -->
 
                 <div class="mb-3">
 
-                    <label for="nome" class="form-label fw-semibold">
+                    <label for="nome" class="form-label">
                         Nome
                     </label>
 
@@ -786,11 +815,12 @@
 
                 </div>
 
-                <!-- E-MAIL -->
+
+                <!-- EMAIL -->
 
                 <div class="mb-3">
 
-                    <label for="email" class="form-label fw-semibold">
+                    <label for="email" class="form-label">
                         E-mail
                     </label>
 
@@ -819,11 +849,12 @@
 
                 </div>
 
+
                 <!-- SENHA -->
 
                 <div class="mb-3">
 
-                    <label for="senha" class="form-label fw-semibold">
+                    <label for="senha" class="form-label">
                         Senha
                     </label>
 
@@ -860,11 +891,12 @@
 
                 </div>
 
+
                 <!-- CONFIRMAR SENHA -->
 
                 <div class="mb-3">
 
-                    <label for="confirmar_senha" class="form-label fw-semibold">
+                    <label for="confirmar_senha" class="form-label">
                         Confirmar senha
                     </label>
 
@@ -901,6 +933,7 @@
 
                 </div>
 
+
                 <!-- ERROS GERAIS -->
 
                 {% for erro in form.non_field_errors %}
@@ -909,9 +942,10 @@
                     </div>
                 {% endfor %}
 
-                <!-- TERMOS DE USO -->
 
-                <div class="form-check mb-3">
+                <!-- TERMOS -->
+
+                <div class="form-check">
 
                     <input
                         class="form-check-input"
@@ -930,7 +964,8 @@
 
                 </div>
 
-                <!-- BOTÃO CADASTRAR -->
+
+                <!-- BOTÃO -->
 
                 <div class="d-grid">
 
@@ -943,7 +978,8 @@
 
             </form>
 
-            <!-- LINK PARA LOGIN -->
+
+            <!-- VOLTAR PARA LOGIN -->
 
             <p class="bottom-text">
                 Já tem uma conta?
@@ -952,60 +988,134 @@
 
         </div>
 
-    </div>
+    </main>
 
-    <!-- BOOTSTRAP -->
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script>
+<!-- BOOTSTRAP -->
 
-        // APLICAR TEMA SALVO PELO USUÁRIO
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        const temaSalvo = localStorage.getItem('sipe-tema') || 'dark';
+
+<script>
+
+    // ELEMENTOS DO TEMA
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    const logoSipe = document.getElementById('logoSipe');
+
+
+    // RECUPERAR TEMA SALVO
+
+    let temaSalvo = localStorage.getItem('sipe-tema') || 'dark';
+
+
+    // APLICAR TEMA
+
+    function aplicarTema(tema) {
 
         document.body.classList.toggle(
             'light-mode',
-            temaSalvo === 'light'
+            tema === 'light'
         );
 
-        // MOSTRAR E OCULTAR SENHA
+        if (tema === 'light') {
 
-        function toggleSenha(btnId, inputId, iconeId) {
+            themeIcon.className = 'bi bi-moon-fill';
+            themeText.textContent = 'Modo escuro';
 
-            const botao = document.getElementById(btnId);
-            const input = document.getElementById(inputId);
-            const icone = document.getElementById(iconeId);
+            logoSipe.src = logoSipe.dataset.logoLight;
 
-            botao.addEventListener('click', function () {
+        } else {
 
-                if (input.type === 'password') {
+            themeIcon.className = 'bi bi-sun-fill';
+            themeText.textContent = 'Modo claro';
 
-                    input.type = 'text';
-
-                    icone.classList.replace('bi-eye', 'bi-eye-slash');
-
-                    botao.setAttribute('aria-label', 'Ocultar senha');
-
-                } else {
-
-                    input.type = 'password';
-
-                    icone.classList.replace('bi-eye-slash', 'bi-eye');
-
-                    botao.setAttribute('aria-label', 'Mostrar senha');
-
-                }
-
-            });
+            logoSipe.src = logoSipe.dataset.logoDark;
 
         }
 
-        toggleSenha('btnVerSenha', 'senha', 'iconeOlho');
+        localStorage.setItem('sipe-tema', tema);
 
-        toggleSenha('btnVerSenha2', 'confirmar_senha', 'iconeOlho2');
+    }
 
-    </script>
+
+    // APLICAR AO ABRIR
+
+    aplicarTema(temaSalvo);
+
+
+    // ALTERNAR TEMA
+
+    themeToggle.addEventListener('click', function () {
+
+        temaSalvo = document.body.classList.contains('light-mode')
+            ? 'dark'
+            : 'light';
+
+        aplicarTema(temaSalvo);
+
+    });
+
+
+    // MOSTRAR E OCULTAR SENHAS
+
+    function toggleSenha(btnId, inputId, iconeId) {
+
+        const botao = document.getElementById(btnId);
+        const input = document.getElementById(inputId);
+        const icone = document.getElementById(iconeId);
+
+        botao.addEventListener('click', function () {
+
+            if (input.type === 'password') {
+
+                input.type = 'text';
+
+                icone.classList.replace(
+                    'bi-eye',
+                    'bi-eye-slash'
+                );
+
+                botao.setAttribute(
+                    'aria-label',
+                    'Ocultar senha'
+                );
+
+            } else {
+
+                input.type = 'password';
+
+                icone.classList.replace(
+                    'bi-eye-slash',
+                    'bi-eye'
+                );
+
+                botao.setAttribute(
+                    'aria-label',
+                    'Mostrar senha'
+                );
+
+            }
+
+        });
+
+    }
+
+
+    toggleSenha('btnVerSenha', 'senha', 'iconeOlho');
+
+    toggleSenha(
+        'btnVerSenha2',
+        'confirmar_senha',
+        'iconeOlho2'
+    );
+
+</script>
 
 </body>
 </html>
