@@ -42,7 +42,6 @@ As funcionalidades adicionada no projeto são -
   **ativar no terminal do vscode os codigos**
 <<<<<<< HEAD
 =======
-* >python -m venv venv
 * >pip install -r requirements.txt
 * >python manage.py migrate
 * >venv/Scripts\activate 
