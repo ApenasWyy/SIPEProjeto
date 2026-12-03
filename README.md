@@ -38,6 +38,7 @@ ctrl + shift + p
 **OBS: So da para ativar o django com o ambiente virtual aberto vs code terminal**
 * >pip install django
 * >pip install python-dotenv
+* >python.exe -m pip install --upgrade pip
   
 # Instalação e execução:
   
