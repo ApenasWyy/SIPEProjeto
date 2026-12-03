@@ -48,9 +48,8 @@ ctrl + shift + p
 * >python -m venv venv
 * >pip install -r requirements.txt
 * >python manage.py migrate
->>>>>>> a4398b7e4fa5c588159a5c658841a492c063b616
-* venv/Scripts\activate 
-* python manage.py runserver
+* >venv/Scripts\activate 
+* >python manage.py runserver
 * pesquisar no navegador (localhost:8000)
 
 # Equipe:
