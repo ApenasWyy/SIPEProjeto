@@ -34,8 +34,8 @@ As funcionalidades adicionada no projeto são -
 * >python -m venv venv
 * >venv/Scripts\activate 
 * >pip install django
-* >pip install python-dotenv
 * >python.exe -m pip install --upgrade pip
+* >pip install python-dotenv
   
 # Instalação e execução:
   
