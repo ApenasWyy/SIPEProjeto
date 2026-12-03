@@ -31,6 +31,8 @@ As funcionalidades adicionada no projeto são -
 * >protuguese (Brazil) extension
 
 **OBS: So da para ativar o django com o ambiente virtual aberto vs code terminal**
+* >python -m venv venv
+* >venv/Scripts\activate 
 * >pip install django
 * >pip install python-dotenv
 * >python.exe -m pip install --upgrade pip
